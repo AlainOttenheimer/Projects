@@ -1,26 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trajectoires électorales</title>
-<link rel="icon" href="https://alainottenheimer.github.io/Projects/logo_ao_bleu.png">
+  <title>Trajectoires électorales - communes</title>
+  <link rel="icon" href="https://alainottenheimer.github.io/Projects/logo_ao_bleu.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
 
   <style>
     body {
       font-family: Verdana, sans-serif;
-      max-width: 1100px;
+      max-width: 1240px; /* les graphiques font 1200 px de large */
       margin: 30px auto;
       padding: 0 20px;
       color: #333;
     }
 
-    #observablehq-graphEur__-06bae593,
-    #observablehq-graphPres__-06bae593 {
+    #observablehq-graphEur-56b8f0c2,
+    #observablehq-graphPres1T-56b8f0c2,
+    #observablehq-graphPres2T-56b8f0c2 {
       width: 100%;
       margin: 20px 0;
+      overflow-x: auto; /* défilement horizontal sur petit écran */
     }
 
     .credit {
@@ -37,16 +38,17 @@
 
 <body>
 
-  <div id="observablehq-note-06bae593"></div>
-  <div id="observablehq-titre-06bae593"></div>
-  <div id="observablehq-viewof-name-06bae593"></div>
-  <div id="observablehq-graphEur__-06bae593"></div>
-  <div id="observablehq-graphPres__-06bae593"></div>
+  <div id="observablehq-note-56b8f0c2"></div>
+  <div id="observablehq-titre-56b8f0c2"></div>
+  <div id="observablehq-viewof-name-56b8f0c2"></div>
+  <div id="observablehq-graphEur-56b8f0c2"></div>
+  <div id="observablehq-graphPres1T-56b8f0c2"></div>
+  <div id="observablehq-graphPres2T-56b8f0c2"></div>
 
   <p class="credit">
-    Credit:
-    <a href="https://observablehq.com/@aotten/trajectoires-electorales@1141">
-      Trajectoires Électorales by Alain Ottenheimer
+    Crédit :
+    <a href="https://observablehq.com/@aotten/trajectoires-electorales-communes-1@1369">
+      Trajectoires Électorales - communes (1) by Alain Ottenheimer
     </a>
   </p>
 
@@ -54,33 +56,38 @@
     import {Runtime, Inspector}
       from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
 
-import define from "https://api.observablehq.com/@aotten/trajectoires-electorales.js?v=4";
+    // Version 1369 du notebook
+    import define from "https://api.observablehq.com/@aotten/trajectoires-electorales-communes-1@1369.js?v=4";
+
+    // Cellules affichées : nom de la cellule -> identifiant du div
+    const affichees = {
+      "note": "note",
+      "titre": "titre",
+      "viewof name": "viewof-name",
+      "graphEur": "graphEur",
+      "graphPres1T": "graphPres1T",
+      "graphPres2T": "graphPres2T"
+    };
+
+    // Cellules exécutées sans affichage
+    const masquees = [
+      "podium",
+      "data_graph",
+      "data_graph_eur",
+      "data_graph_pres",
+      "data_graph_pres2T",
+      "population",
+      "viewof extrait",
+      "viewof extrait2T"
+    ];
 
     new Runtime().module(define, name => {
-      if (name === "note")
-        return new Inspector(document.querySelector("#observablehq-note-06bae593"));
-
-      if (name === "titre")
-        return new Inspector(document.querySelector("#observablehq-titre-06bae593"));
-
-      if (name === "viewof name")
-        return new Inspector(document.querySelector("#observablehq-viewof-name-06bae593"));
-
-      if (name === "graphEur__")
-        return new Inspector(document.querySelector("#observablehq-graphEur__-06bae593"));
-
-      if (name === "graphPres__")
-        return new Inspector(document.querySelector("#observablehq-graphPres__-06bae593"));
-
-      return [
-        "graphEur_",
-        "graphPres_",
-        "data_graph",
-        "viewof extrait",
-        "data_graph_eur",
-        "data_graph_pres",
-        "population"
-      ].includes(name);
+      if (name in affichees) {
+        return new Inspector(
+          document.querySelector(`#observablehq-${affichees[name]}-56b8f0c2`)
+        );
+      }
+      return masquees.includes(name);
     });
   </script>
 
