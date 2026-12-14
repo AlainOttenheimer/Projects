@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trajectoires électorales - France et départements</title>
+  <link rel="icon" href="https://alainottenheimer.github.io/Projects/logo_ao_bleu.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      max-width: 1240px; /* les graphiques font 1200 px de large */
+      margin: 30px auto;
+      padding: 0 20px;
+      color: #333;
+    }
+
+    #observablehq-graphEur__-5afabc7d,
+    #observablehq-graphPres__-5afabc7d,
+    #observablehq-graphPres_2-5afabc7d {
+      width: 100%;
+      margin: 20px 0;
+      overflow-x: auto; /* défilement horizontal sur petit écran */
+    }
+
+    .credit {
+      margin-top: 30px;
+      font-size: 0.85em;
+      color: #777;
+    }
+
+    a {
+      color: #336699;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="observablehq-note-5afabc7d"></div>
+  <div id="observablehq-titre-5afabc7d"></div>
+  <div id="observablehq-viewof-selection-5afabc7d"></div>
+  <div id="observablehq-graphEur__-5afabc7d"></div>
+  <div id="observablehq-graphPres__-5afabc7d"></div>
+  <div id="observablehq-graphPres_2-5afabc7d"></div>
+
+  <p class="credit">
+    Crédit :
+    <a href="https://observablehq.com/@aotten/trajectoires-electorales-departements-2">
+      Trajectoires Électorales - Fr et départements (2) by Alain Ottenheimer
+    </a>
+  </p>
+
+  <script type="module">
+    import {Runtime, Inspector}
+      from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+
+    import define from "https://api.observablehq.com/@aotten/trajectoires-electorales-departements-2.js?v=4";
+
+    // Cellules affichées : nom de la cellule -> identifiant du div
+    const affichees = {
+      "note": "note",
+      "titre": "titre",
+      "viewof selection": "viewof-selection",
+      "graphEur__": "graphEur__",
+      "graphPres__": "graphPres__",
+      "graphPres_2": "graphPres_2"
+    };
+
+    // Cellules exécutées sans affichage
+    const masquees = [
+      "name",
+      "podium",
+      "data_graph",
+      "data_graph_eur",
+      "data_graph_pres",
+      "data_graph_pres2T",
+      "population",
+      "viewof extrait",
+      "viewof extrait2T"
+    ];
+
+    new Runtime().module(define, name => {
+      if (name in affichees) {
+        return new Inspector(
+          document.querySelector(`#observablehq-${affichees[name]}-5afabc7d`)
+        );
+      }
+      return masquees.includes(name);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trajectoires électorales - participation, blancs et nuls - France et départements</title>
+  <link rel="icon" href="https://alainottenheimer.github.io/Projects/logo_ao_bleu.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      max-width: 1240px; /* prévu pour des graphiques de 1200 px de large */
+      margin: 30px auto;
+      padding: 0 20px;
+      color: #333;
+    }
+
+    #observablehq-graph_1T-fbda74a4,
+    #observablehq-graph_2T-fbda74a4 {
+      width: 100%;
+      margin: 20px 0;
+      overflow-x: auto; /* défilement horizontal sur petit écran */
+    }
+
+    .credit {
+      margin-top: 30px;
+      font-size: 0.85em;
+      color: #777;
+    }
+
+    a {
+      color: #336699;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="observablehq-note-fbda74a4"></div>
+  <div id="observablehq-viewof-selection-fbda74a4"></div>
+  <div id="observablehq-graph_1T-fbda74a4"></div>
+  <div id="observablehq-graph_2T-fbda74a4"></div>
+
+  <p class="credit">
+    Crédit :
+    <a href="https://observablehq.com/@aotten/trajectoires-electorales-participation-blancs-et-n">
+      Trajectoires Électorales - participation - blancs et nuls Fr - départements (4) by Alain Ottenheimer
+    </a>
+  </p>
+
+  <script type="module">
+    import {Runtime, Inspector}
+      from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+
+    // Dernière version publiée du notebook
+    import define from "https://api.observablehq.com/@aotten/trajectoires-electorales-participation-blancs-et-n.js?v=4";
+
+    // Cellules affichées : nom de la cellule -> identifiant du div
+    const affichees = {
+      "note": "note",
+      "viewof selection": "viewof-selection",
+      "graph_1T": "graph_1T",
+      "graph_2T": "graph_2T"
+    };
+
+    // Cellules exécutées sans affichage
+    const masquees = [
+      "name",
+      "data_graph",
+      "data_T1",
+      "data_T2",
+      "population",
+      "viewof extrait"
+    ];
+
+    new Runtime().module(define, name => {
+      if (name in affichees) {
+        return new Inspector(
+          document.querySelector(`#observablehq-${affichees[name]}-fbda74a4`)
+        );
+      }
+      return masquees.includes(name);
+    });
+  </script>
+
+</body>
+</html>

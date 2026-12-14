@@ -16,9 +16,9 @@
       color: #333;
     }
 
-    #observablehq-graphEur-56b8f0c2,
-    #observablehq-graphPres1T-56b8f0c2,
-    #observablehq-graphPres2T-56b8f0c2 {
+    #observablehq-graphEur-eb4fdea3,
+    #observablehq-graphPres1T-eb4fdea3,
+    #observablehq-graphPres2T-eb4fdea3 {
       width: 100%;
       margin: 20px 0;
       overflow-x: auto; /* défilement horizontal sur petit écran */
@@ -38,16 +38,16 @@
 
 <body>
 
-  <div id="observablehq-note-56b8f0c2"></div>
-  <div id="observablehq-titre-56b8f0c2"></div>
-  <div id="observablehq-viewof-name-56b8f0c2"></div>
-  <div id="observablehq-graphEur-56b8f0c2"></div>
-  <div id="observablehq-graphPres1T-56b8f0c2"></div>
-  <div id="observablehq-graphPres2T-56b8f0c2"></div>
+  <div id="observablehq-note-eb4fdea3"></div>
+  <div id="observablehq-titre-eb4fdea3"></div>
+  <div id="observablehq-viewof-name-eb4fdea3"></div>
+  <div id="observablehq-graphEur-eb4fdea3"></div>
+  <div id="observablehq-graphPres1T-eb4fdea3"></div>
+  <div id="observablehq-graphPres2T-eb4fdea3"></div>
 
   <p class="credit">
     Crédit :
-    <a href="https://observablehq.com/@aotten/trajectoires-electorales-communes-1@1369">
+    <a href="https://observablehq.com/@aotten/trajectoires-electorales-communes-1">
       Trajectoires Électorales - communes (1) by Alain Ottenheimer
     </a>
   </p>
@@ -56,8 +56,8 @@
     import {Runtime, Inspector}
       from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
 
-    // Version 1369 du notebook
-    import define from "https://api.observablehq.com/@aotten/trajectoires-electorales-communes-1@1369.js?v=4";
+    // Dernière version publiée du notebook
+    import define from "https://api.observablehq.com/@aotten/trajectoires-electorales-communes-1.js?v=4";
 
     // Cellules affichées : nom de la cellule -> identifiant du div
     const affichees = {
@@ -84,7 +84,7 @@
     new Runtime().module(define, name => {
       if (name in affichees) {
         return new Inspector(
-          document.querySelector(`#observablehq-${affichees[name]}-56b8f0c2`)
+          document.querySelector(`#observablehq-${affichees[name]}-eb4fdea3`)
         );
       }
       return masquees.includes(name);
